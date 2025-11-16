@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Portal</h1>
+    
+    <div class="tabs">
+      <button onclick="showTab('pastpapers')" class="active">Past Papers</button>
+      <button onclick="showTab('notices')">Notices</button>
+      <button onclick="showTab('quiz')">Quiz</button>
+      <button onclick="showTab('teacher')" id="teacherBtn" style="display:none; background:#9b59b6;">Teacher Login</button>
+    </div>
+
+    <div id="pastpapers" class="tabcontent">
+      <h2>Past Papers</h2>
+      <div id="papersList">Loading past papers...</div>
+      <div id="teacherSection" style="display:none; margin-top:20px;">
+        <input type="file" id="paperUpload" accept=".pdf"/>
+        <button onclick="uploadPaper()">Upload New Paper</button>
+      </div>
+    </div>
+
+    <div id="notices" class="tabcontent" style="display:none;">
+      <h2>Notices</h2>
+      <div id="noticesList">Loading notices...</div>
+      <div id="teacherNotice" style="display:none;">
+        <textarea id="newNotice" placeholder="Type notice here..."></textarea><br/>
+        <button onclick="addNotice()">Post Notice</button>
+      </div>
+    </div>
+
+    <div id="quiz" class="tabcontent" style="display:none;">
+      <h2>Quiz</h2>
+      <div id="quizList">Loading quizzes...</div>
+    </div>
+
+    <div id="teacher" class="tabcontent" style="display:none;">
+      <h2>Teacher Panel</h2>
+      <input type="password" id="teacherPass" placeholder="Teacher password"/>
+      <button onclick="teacherLogin()">Login</button>
+      <div id="teacherDashboard" style="display:none;">
+        <h3>Submitted Quizzes</h3>
+        <div id="submissions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
